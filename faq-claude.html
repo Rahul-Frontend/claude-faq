@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ – Spots Carpet Cleaning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* ── CSS Variables ── */
+    :root {
+      --navy:        #0c2b3d;
+      --navy-light:  #1a3f55;
+      --blue:        #1f77d6;
+      --blue-light:  #eaf3fc;
+      --white:       #ffffff;
+      --off-white:   #eeeeee;
+      --text-dark:   #0e1109;
+      --text-muted:  #a8a8a8;
+      --font:        'Plus Jakarta Sans', sans-serif;
+      --radius:      12px;
+      --transition:  0.3s ease;
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); color: var(--text-dark); background: var(--white); }
+    img  { display: block; max-width: 100%; }
+    a    { text-decoration: none; color: inherit; }
+    ul, ol { list-style: none; }
+
+    /* ── Skip link (a11y) ── */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 1rem;
+      background: var(--blue);
+      color: var(--white);
+      padding: .5rem 1rem;
+      border-radius: 0 0 8px 8px;
+      font-weight: 600;
+      z-index: 9999;
+      transition: top .2s;
+    }
+    .skip-link:focus { top: 0; }
+
+    /* ════════════════════════════════
+       HEADER / NAV
+    ════════════════════════════════ */
+    .site-header {
+      background: var(--navy);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 20px rgba(0,0,0,.25);
+    }
+
+    .header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+    }
+
+    /* Logo */
+    .site-logo img {
+      height: 56px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* Primary nav */
+    .primary-nav { display: flex; align-items: center; gap: 0; }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .nav-list > li { position: relative; }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: .35rem;
+      padding: .6rem .85rem;
+      color: var(--white);
+      font-size: .95rem;
+      font-weight: 500;
+      border-radius: 6px;
+      transition: background var(--transition);
+      white-space: nowrap;
+    }
+    .nav-link:hover,
+    .nav-link[aria-current="page"] {
+      background: rgba(255,255,255,.1);
+    }
+    .nav-link .fa-chevron-down {
+      font-size: .65rem;
+      transition: transform var(--transition);
+    }
+
+    /* Dropdown */
+    .has-dropdown:hover .dropdown,
+    .has-dropdown:focus-within .dropdown { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .has-dropdown:hover .fa-chevron-down { transform: rotate(180deg); }
+
+    .dropdown {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      background: var(--navy-light);
+      border-radius: 8px;
+      min-width: 200px;
+      padding: .5rem 0;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-6px);
+      transition: opacity var(--transition), transform var(--transition);
+      box-shadow: 0 8px 24px rgba(0,0,0,.3);
+    }
+    .dropdown li a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: .6rem 1.2rem;
+      color: var(--white);
+      font-size: .88rem;
+      font-weight: 500;
+      transition: background var(--transition);
+    }
+    .dropdown li a:hover { background: rgba(255,255,255,.08); }
+    .dropdown li a .fa-chevron-right { font-size: .6rem; color: var(--text-muted); }
+
+    /* CTA button */
+    .btn-contact {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .65rem 1.4rem;
+      border: 2px solid var(--white);
+      border-radius: 50px;
+      color: var(--white);
+      font-size: .95rem;
+      font-weight: 600;
+      transition: background var(--transition), color var(--transition);
+      white-space: nowrap;
+      margin-left: 1rem;
+    }
+    .btn-contact:hover { background: var(--white); color: var(--navy); }
+
+    /* Hamburger (mobile) */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: .4rem;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: transform var(--transition), opacity var(--transition);
+    }
+    .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ════════════════════════════════
+       HERO / BANNER
+    ════════════════════════════════ */
+    .page-hero {
+      position: relative;
+      height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(rgba(12,43,61,.6), rgba(12,43,61,.7)),
+        url('https://www.figma.com/api/mcp/asset/5210fc2c-f4fc-4e63-a667-c88d8b97ccbe') center/cover no-repeat;
+    }
+
+    .page-hero h1 {
+      position: relative;
+      z-index: 1;
+      color: var(--white);
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      text-shadow: 0 2px 16px rgba(0,0,0,.4);
+    }
+
+    /* ════════════════════════════════
+       FAQ SECTION
+    ════════════════════════════════ */
+    .faq-section {
+      padding: 5rem 1.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* Section label */
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--blue-light);
+      color: var(--blue);
+      font-size: .8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      padding: .4rem 1.1rem;
+      border-radius: 50px;
+      margin-bottom: 1.25rem;
+    }
+
+    .faq-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    .faq-header h2 {
+      font-size: clamp(2rem, 4vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -.03em;
+      color: var(--text-dark);
+      margin-bottom: .75rem;
+    }
+    .faq-header p {
+      font-size: 1rem;
+      color: #555;
+      font-weight: 400;
+    }
+
+    /* Accordion list */
+    .faq-list { display: flex; flex-direction: column; gap: .85rem; }
+
+    .faq-item {
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: box-shadow var(--transition);
+    }
+    .faq-item:hover { box-shadow: 0 4px 20px rgba(12,43,61,.12); }
+
+    /* Question button */
+    .faq-question {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.3rem 1.5rem;
+      background: var(--off-white);
+      border: none;
+      cursor: pointer;
+      font-family: var(--font);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      text-align: left;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .faq-item[open] .faq-question,
+    .faq-item.is-open .faq-question {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    /* Icon */
+    .faq-icon {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .faq-icon::before,
+    .faq-icon::after {
+      content: '';
+      position: absolute;
+      background: var(--blue);
+      border-radius: 2px;
+      transition: transform var(--transition), opacity var(--transition);
+    }
+    .faq-icon::before { width: 14px; height: 2px; }
+    .faq-icon::after  { width: 2px;  height: 14px; }
+
+    .faq-item.is-open .faq-icon::after { transform: rotate(90deg); opacity: 0; }
+
+    /* Answer panel */
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .45s cubic-bezier(.4,0,.2,1), padding .3s;
+      background: var(--navy);
+    }
+    .faq-answer-inner {
+      padding: 0 1.5rem 1.4rem;
+      color: rgba(255,255,255,.85);
+      font-size: .97rem;
+      font-weight: 400;
+      line-height: 1.75;
+    }
+    .faq-item.is-open .faq-answer { max-height: 400px; }
+
+    /* ════════════════════════════════
+       FOOTER
+    ════════════════════════════════ */
+    .site-footer {
+      background: var(--navy);
+      color: var(--white);
+      padding: 4rem 1.5rem 2rem;
+    }
+
+    .footer-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.6fr 1.2fr 1fr 1.1fr;
+      gap: 3rem;
+    }
+
+    /* Brand column */
+    .footer-brand .footer-logo {
+      height: 64px;
+      width: auto;
+      object-fit: contain;
+      margin-bottom: 1.25rem;
+    }
+    .footer-brand p {
+      font-size: .88rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+    .footer-brand strong {
+      display: block;
+      font-size: .95rem;
+      font-weight: 600;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: .6rem;
+    }
+
+    /* Social icons */
+    .social-links {
+      display: flex;
+      gap: .7rem;
+      margin-top: 1.5rem;
+    }
+    .social-links a {
+      width: 40px;
+      height: 40px;
+      border: 1.5px solid var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: .9rem;
+      transition: background var(--transition), border-color var(--transition);
+    }
+    .social-links a:hover { background: var(--blue); border-color: var(--blue); }
+
+    /* Footer columns */
+    .footer-col h3 {
+      font-size: .8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: .55rem; }
+    .footer-col ul li a {
+      font-size: .88rem;
+      color: var(--text-muted);
+      transition: color var(--transition);
+    }
+    .footer-col ul li a:hover { color: var(--blue); }
+
+    /* Contact info */
+    .contact-info { display: flex; flex-direction: column; gap: .5rem; margin-top: .5rem; }
+    .contact-info li {
+      display: flex;
+      align-items: flex-start;
+      gap: .55rem;
+      font-size: .85rem;
+      color: var(--text-muted);
+    }
+    .contact-info li i {
+      color: var(--blue);
+      margin-top: .18rem;
+      font-size: .8rem;
+      flex-shrink: 0;
+    }
+
+    /* Footer bottom */
+    .footer-bottom {
+      max-width: 1400px;
+      margin: 2.5rem auto 0;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,.15);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .5rem;
+    }
+    .footer-bottom p {
+      font-size: .82rem;
+      color: var(--text-muted);
+    }
+
+    /* ════════════════════════════════
+       RESPONSIVE
+    ════════════════════════════════ */
+    @media (max-width: 1024px) {
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-toggle { display: flex; }
+
+      .primary-nav {
+        position: fixed;
+        inset: 80px 0 0;
+        background: var(--navy);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1rem 1.5rem;
+        gap: 0;
+        transform: translateX(-100%);
+        transition: transform var(--transition);
+        overflow-y: auto;
+        z-index: 99;
+      }
+      .primary-nav.is-open { transform: translateX(0); }
+
+      .nav-list { flex-direction: column; align-items: flex-start; width: 100%; gap: 0; }
+      .nav-link { width: 100%; font-size: 1.05rem; padding: .85rem .5rem; border-radius: 0; border-bottom: 1px solid rgba(255,255,255,.07); }
+      .dropdown { position: static; opacity: 1; pointer-events: auto; transform: none; box-shadow: none; background: rgba(255,255,255,.04); padding-left: 1rem; }
+
+      .btn-contact { margin: 1rem 0 0; border-radius: 8px; }
+
+      .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+
+    /* ── Scroll reveal animation ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .55s ease, transform .55s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+
+<body>
+
+  <!-- Skip to main content (a11y) -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ══════════════════════════════
+       HEADER
+  ══════════════════════════════ -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+
+      <!-- Logo -->
+      <a href="/" class="site-logo" aria-label="Spots Carpet Cleaning – Home">
+        <img
+          src="https://www.figma.com/api/mcp/asset/839fe00c-bdaf-4c50-89b9-425278f5502d"
+          alt="Spots Carpet Cleaning logo"
+          width="158"
+          height="64"
+        />
+      </a>
+
+      <!-- Mobile hamburger -->
+      <button
+        class="nav-toggle"
+        aria-controls="primary-nav"
+        aria-expanded="false"
+        aria-label="Toggle navigation menu"
+      >
+        <span></span><span></span><span></span>
+      </button>
+
+      <!-- Primary navigation -->
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list" role="list">
+
+          <li>
+            <a href="/" class="nav-link">Home</a>
+          </li>
+
+          <li class="has-dropdown">
+            <a href="/services" class="nav-link" aria-haspopup="true" aria-expanded="false">
+              Services <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </a>
+            <ul class="dropdown" role="menu" aria-label="Services submenu">
+              <li role="none"><a href="/services/residential" role="menuitem">Residential Services <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a></li>
+              <li role="none"><a href="/services/commercial" role="menuitem">Commercial Carpet Cleaning <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a></li>
+              <li role="none"><a href="/services/strata"     role="menuitem">Strata Carpet Cleaning <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a></li>
+            </ul>
+          </li>
+
+          <li><a href="/pricing"       class="nav-link">Pricing</a></li>
+          <li><a href="/about"         class="nav-link">Who we are</a></li>
+          <li><a href="/contact"       class="nav-link">Contact</a></li>
+          <li><a href="/service-areas" class="nav-link">Service Areas</a></li>
+          <li><a href="/blog"          class="nav-link">Blogs</a></li>
+        </ul>
+
+        <a href="/contact" class="btn-contact">Contact Us</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════
+       MAIN
+  ══════════════════════════════ -->
+  <main id="main-content">
+
+    <!-- Hero Banner -->
+    <section class="page-hero" aria-label="Page hero">
+      <div class="hero-bg" role="presentation" aria-hidden="true"></div>
+      <h1>FAQ</h1>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section" aria-labelledby="faq-heading">
+      <header class="faq-header reveal">
+        <span class="section-label" aria-hidden="true">FAQ</span>
+        <h2 id="faq-heading">Got Questions?</h2>
+        <p>We've got answers to your most common cleaning concerns.</p>
+      </header>
+
+      <ul class="faq-list reveal" role="list" aria-label="Frequently asked questions">
+
+        <!-- Item 1 – open by default -->
+        <li class="faq-item is-open">
+          <button
+            class="faq-question"
+            aria-expanded="true"
+            aria-controls="faq-answer-1"
+            id="faq-btn-1"
+          >
+            How often should I have my carpets cleaned in Langley?
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div
+            class="faq-answer"
+            id="faq-answer-1"
+            role="region"
+            aria-labelledby="faq-btn-1"
+          >
+            <div class="faq-answer-inner">
+              Most Langley homes benefit from professional carpet cleaning every 12–18 months.
+              Homes with pets, children, or allergies should consider more frequent cleaning
+              (every 6–12 months). Regular professional cleaning extends carpet life,
+              improves air quality, and keeps your home looking its best year-round.
+            </div>
+          </div>
+        </li>
+
+        <!-- Item 2 -->
+        <li class="faq-item">
+          <button
+            class="faq-question"
+            aria-expanded="false"
+            aria-controls="faq-answer-2"
+            id="faq-btn-2"
+          >
+            How long does carpet cleaning take in Langley?
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div
+            class="faq-answer"
+            id="faq-answer-2"
+            role="region"
+            aria-labelledby="faq-btn-2"
+          >
+            <div class="faq-answer-inner">
+              Most standard carpet cleaning jobs take between 1–3 hours depending on the size
+              of the area and level of soiling. A typical 3-bedroom home takes approximately
+              2 hours. Our technicians work efficiently so you can get back to your routine
+              as quickly as possible.
+            </div>
+          </div>
+        </li>
+
+        <!-- Item 3 -->
+        <li class="faq-item">
+          <button
+            class="faq-question"
+            aria-expanded="false"
+            aria-controls="faq-answer-3"
+            id="faq-btn-3"
+          >
+            How long until my carpets are dry?
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div
+            class="faq-answer"
+            id="faq-answer-3"
+            role="region"
+            aria-labelledby="faq-btn-3"
+          >
+            <div class="faq-answer-inner">
+              Drying time is typically 4–8 hours under normal conditions. You can speed up
+              drying by opening windows, turning on fans, or running your air conditioning.
+              We recommend avoiding heavy foot traffic on carpets until fully dry.
+            </div>
+          </div>
+        </li>
+
+        <!-- Item 4 -->
+        <li class="faq-item">
+          <button
+            class="faq-question"
+            aria-expanded="false"
+            aria-controls="faq-answer-4"
+            id="faq-btn-4"
+          >
+            Are your cleaning products safe for pets and children?
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div
+            class="faq-answer"
+            id="faq-answer-4"
+            role="region"
+            aria-labelledby="faq-btn-4"
+          >
+            <div class="faq-answer-inner">
+              Absolutely. We use eco-friendly, non-toxic cleaning solutions that are safe
+              for the whole family — including furry members! Our products are biodegradable,
+              leave no harmful residues, and meet strict environmental standards.
+            </div>
+          </div>
+        </li>
+
+        <!-- Item 5 -->
+        <li class="faq-item">
+          <button
+            class="faq-question"
+            aria-expanded="false"
+            aria-controls="faq-answer-5"
+            id="faq-btn-5"
+          >
+            Ready to experience the Spots difference in Langley?
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div
+            class="faq-answer"
+            id="faq-answer-5"
+            role="region"
+            aria-labelledby="faq-btn-5"
+          >
+            <div class="faq-answer-inner">
+              Book your appointment today and discover why Langley homeowners trust Spots
+              Carpet Cleaning. We offer competitive pricing, flexible scheduling, and a
+              satisfaction guarantee. <a href="/contact" style="color:var(--blue);font-weight:600;">Contact us now</a> and we'll be happy to provide a free quote.
+            </div>
+          </div>
+        </li>
+
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- ══════════════════════════════
+       FOOTER
+  ══════════════════════════════ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+
+      <!-- Brand / About -->
+      <section aria-label="About Spots Carpet Cleaning">
+        <a href="/" aria-label="Spots Carpet Cleaning – Home">
+          <img
+            class="footer-logo"
+            src="https://www.figma.com/api/mcp/asset/839fe00c-bdaf-4c50-89b9-425278f5502d"
+            alt="Spots Carpet Cleaning logo"
+            width="158"
+            height="64"
+          />
+        </a>
+        <strong>Proudly Serving the Lower Mainland</strong>
+        <p>
+          Spots Carpet Cleaning provides professional carpet cleaning services throughout
+          Surrey, Langley, and Cloverdale, BC. Our expert team delivers exceptional results
+          for residential and commercial properties across the Lower Mainland.
+        </p>
+        <nav aria-label="Social media links">
+          <ul class="social-links" role="list">
+            <li><a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></li>
+            <li><a href="#" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></li>
+            <li><a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></li>
+          </ul>
+        </nav>
+      </section>
+
+      <!-- Services -->
+      <nav class="footer-col" aria-label="Services">
+        <h3>Services</h3>
+        <ul role="list">
+          <li><a href="/services/residential">Residential Carpet Cleaning</a></li>
+          <li><a href="/services/commercial">Commercial Carpet Cleaning</a></li>
+          <li><a href="/services/upholstery">Upholstery Cleaning</a></li>
+          <li><a href="/services/rugs">Area Rug Cleaning</a></li>
+          <li><a href="/services/stain">Stain and Odour Treatments</a></li>
+          <li><a href="/services/pet">Pet Fur and Dander Removal</a></li>
+          <li><a href="/services/move-out">Move Out Cleaning</a></li>
+          <li><a href="/services/emergency">Emergency Spill Cleaning</a></li>
+        </ul>
+      </nav>
+
+      <!-- Service Areas -->
+      <nav class="footer-col" aria-label="Service areas">
+        <h3>Service Areas</h3>
+        <ul role="list">
+          <li><a href="/areas/surrey">Surrey</a></li>
+          <li><a href="/areas/langley">Langley</a></li>
+          <li><a href="/areas/white-rock">White Rock</a></li>
+          <li><a href="/areas/coquitlam">Coquitlam</a></li>
+          <li><a href="/areas/port-coquitlam">Port Coquitlam</a></li>
+          <li><a href="/areas/maple-ridge">Maple Ridge</a></li>
+          <li><a href="/areas/pitt-meadows">Pitt Meadows</a></li>
+        </ul>
+      </nav>
+
+      <!-- Quick Links + Contact -->
+      <div class="footer-col">
+        <nav aria-label="Quick links">
+          <h3>Quick Links</h3>
+          <ul role="list">
+            <li><a href="/blog">Blogs</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <address style="margin-top:1.5rem; font-style:normal;">
+          <h3>Contact Information</h3>
+          <ul class="contact-info" role="list">
+            <li>
+              <i class="fa-solid fa-phone" aria-hidden="true"></i>
+              <a href="tel:7787832900" aria-label="Call us at 778-783-2900">778-783-2900</a>
+            </li>
+            <li>
+              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+              <a href="mailto:info@spotscc.ca" aria-label="Email us at info@spotscc.ca">info@spotscc.ca</a>
+            </li>
+            <li>
+              <i class="fa-solid fa-clock" aria-hidden="true"></i>
+              <span>Monday–Friday 9:00 AM – 5:00 PM</span>
+            </li>
+          </ul>
+        </address>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer-bottom">
+      <p>© 2026 Spots Carpet Cleaning. All rights reserved.</p>
+      <p>Professional Carpet Cleaning Services in Surrey, Langley &amp; Cloverdale BC</p>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════
+       JAVASCRIPT
+  ══════════════════════════════ -->
+  <script>
+    /* ── Accordion / FAQ ── */
+    const faqItems = document.querySelectorAll('.faq-item');
+
+    faqItems.forEach(item => {
+      const btn    = item.querySelector('.faq-question');
+      const answer = item.querySelector('.faq-answer');
+
+      // Sync max-height for the default-open item
+      if (item.classList.contains('is-open')) {
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+      }
+
+      btn.addEventListener('click', () => {
+        const isOpen = item.classList.contains('is-open');
+
+        // Close all
+        faqItems.forEach(i => {
+          i.classList.remove('is-open');
+          i.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+          i.querySelector('.faq-answer').style.maxHeight = '0';
+        });
+
+        // Open clicked (if it was closed)
+        if (!isOpen) {
+          item.classList.add('is-open');
+          btn.setAttribute('aria-expanded', 'true');
+          answer.style.maxHeight = answer.scrollHeight + 'px';
+        }
+      });
+    });
+
+    /* ── Mobile nav toggle ── */
+    const navToggle = document.querySelector('.nav-toggle');
+    const primaryNav = document.querySelector('.primary-nav');
+
+    navToggle.addEventListener('click', () => {
+      const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', String(!expanded));
+      primaryNav.classList.toggle('is-open');
+      document.body.style.overflow = expanded ? '' : 'hidden';
+    });
+
+    // Close nav on outside click
+    document.addEventListener('click', e => {
+      if (!primaryNav.contains(e.target) && !navToggle.contains(e.target)) {
+        navToggle.setAttribute('aria-expanded', 'false');
+        primaryNav.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+    });
+
+    // Close nav on Escape
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        navToggle.setAttribute('aria-expanded', 'false');
+        primaryNav.classList.remove('is-open');
+        document.body.style.overflow = '';
+        navToggle.focus();
+      }
+    });
+
+    /* ── Scroll reveal ── */
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer  = new IntersectionObserver(
+      entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } }),
+      { threshold: 0.12 }
+    );
+    revealEls.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
